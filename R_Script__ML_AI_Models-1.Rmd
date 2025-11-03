@@ -1,0 +1,1112 @@
+---
+title:  "2025 CHUKA UNIVERSITY-AMMNET WORKSHOP ON MALARIA MODELING"
+author:
+- name: V.W. LUMUMBA
+  affiliation: Chuka University, Kenya
+#institute: CDAM
+date: "`r Sys.Date()`"
+output:
+  rmdformats::readthedown:
+    highlight: 
+    use_bookdown: TRUE
+    code_folding: hide 
+vignette: >
+  %\VignetteEngine{knitr::rmarkdown}
+editor_options: 
+  chunk_output_type: inline
+categories: ["R"]
+#bibliography: bibliography.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+	echo = TRUE,
+	fig.height = 4,
+	fig.width = 8,
+	message = FALSE,
+	warning = FALSE,
+	comment = NA)
+
+```
+
+ <div style='text-align:center;margin:auto;display:block:'><IMG  src=  "D:\New Program\Training Outline\2025-AMMnet_Malaria_Modeling_Workshop-main\LogoF.PNG"></div>
+ 
+ <div style='text-align:center;font-weight:bold;font-size:25px;color:blue;'>Malaria Risk Prediction in Kenya using Artificial Intelligence and Machine Learning Models </div>
+
+ <div style='text-align:center;font-weight:bold;font-size:20px;color:blue;'> Date: 7th August 2025 (Thursday) - 8th August 2025 (Friday)</div>
+  
+ <div style='text-align:center;font-weight:bold;font-size:20px;color:purple;'> Venue: Center for Data Analytics & Modeling, Chuka University - Kenya</div>
+ 
+ <div style='text-align:center;font-weight:bold;font-size:25px;color:red;'>Facilitator: Prof. Muriithi D.K, Prof. Okongo M.O, Lumumba V. W </div>
+
+# Introduction
+
+Malaria is a life-threatening disease caused by Plasmodium parasites, which are transmitted to humans through the bites of infected female Anopheles mosquitoes. Despite being both preventable and curable, malaria remains one of the most severe public health challenges worldwide. It disproportionately affects tropical and subtropical regions, where climatic and environmental conditions facilitate high transmission rates. Of the five Plasmodium species that infect humans, Plasmodium falciparum is the most lethal and predominant in sub-Saharan Africa.
+
+In 2023, an estimated 249 million malaria cases and 608,000 deaths were recorded globally, with sub-Saharan Africa accounting for about 94% of the cases and 95% of the fatalities. Vulnerable populations such as children under five and pregnant women continue to bear the brunt of the disease. Malaria places a significant burden on public health systems and hampers socio-economic development, especially in low-resource settings.
+
+In Kenya and other malaria-endemic countries, the fight against malaria has been intensified through preventive measures such as insecticide-treated nets (ITNs), indoor residual spraying (IRS), and artemisinin-based combination therapies (ACTs). However, the disease persists due to challenges such as drug and insecticide resistance, limited access to healthcare, and inadequate disease surveillance systems.
+
+Recent technological advancements, particularly in data science and artificial intelligence, are opening new frontiers in malaria prediction and control. A notable contribution in this area is the study titled “Machine Learning-Based Prediction of Malaria Occurrence in Kenya” by Muriithi, Lumumba, and Okongo (2024), which demonstrates the potential of machine learning models in forecasting malaria incidence using local epidemiological and environmental data (https://www.sciencepublishinggroup.com/article/10.11648/j.ajtas.20241304.11). Such data-driven approaches can guide targeted interventions, improve resource allocation, and support Kenya’s efforts in malaria elimination, aligning with the global health agenda.
+
+
+## Global Malaria Report
+Malaria remains a significant public health threat across the globe. It is a life-threatening disease caused by Plasmodium parasites that are transmitted to humans through the bites of infected female Anopheles mosquitoes. The disease is both preventable and curable, yet it continues to exact a heavy toll, particularly in low- and middle-income countries where access to effective prevention, diagnosis, and treatment services remains limited. Globally, malaria continues to affect millions each year. According to the World Malaria Report 2024, an estimated 263 million malaria cases and 597,000 malaria-related deaths occurred worldwide in 2023. Sub-Saharan Africa continues to bear the brunt of the disease, accounting for approximately 94% of all cases and 95% of deaths. In this region, children under five years of age and pregnant women remain the most vulnerable due to weaker immune responses and the increased severity of malaria-related complications.
+
+In Africa, despite numerous national and regional interventions, many people remain at risk of infection. This is largely due to persistent socio-economic and health system challenges, including inadequate access to healthcare facilities, lack of health education, and emerging resistance to insecticides and antimalarial drugs. Climate change, rapid urbanization, and population displacement have further complicated malaria transmission patterns, making control efforts more complex. Nevertheless, substantial progress has been made in recent decades. Vector control interventions such as insecticide-treated bed nets (ITNs) and indoor residual spraying (IRS), along with improved diagnostic testing and effective antimalarial treatments, have contributed to the decline in malaria burden in several regions. Notably, Egypt and Cabo Verde were certified malaria-free by the World Health Organization (WHO) in 2024, bringing the total number of malaria-free countries to 44. Of these, 26 have achieved elimination since the year 2000. In addition, Georgia and Turkey have formally submitted requests for certification of malaria-free status, reflecting continued global commitment to eradication goals.
+
+Despite these advancements, malaria remains deeply entrenched in many parts of the world, particularly in Sub-Saharan Africa. Achieving malaria elimination in endemic regions will require sustained investment in healthcare systems, innovative surveillance tools, and the application of emerging technologies such as machine learning and geospatial modeling. These approaches can help identify high-risk areas, predict outbreaks, and enhance data-driven decision-making to accelerate the fight against malaria.
+
+## Malaria Situation in Kenya
+In Kenya, malaria is a major public health concern, with the country being one of the 30 high-burden malaria countries in Africa. The disease poses a significant burden on the healthcare system and affects economic productivity due to illness and loss of life. Malaria transmission in Kenya is influenced by various factors, including climatic conditions, geographical variations, and human activities. In Kenya, malaria is endemic in 30 out of 47 counties, with approximately 70% of the population at risk. The disease is responsible for significant morbidity and mortality, particularly among vulnerable populations such as children under five and pregnant women. The Kenyan government has implemented various strategies to combat malaria, including vector control measures, early diagnosis and treatment, and community health education. However, the complexity of malaria transmission dynamics, influenced by factors such as climate, geography, and human behavior, poses challenges for effective control and prevention efforts. In this context, the application of Artificial Intelligence (AI) and Machine Learning (ML) techniques offers promising avenues for enhancing malaria risk prediction and management. By leveraging large datasets that encompass patient information, environmental factors, and parasite characteristics, AI/ML models can identify patterns and make predictions that inform public health interventions.
+
+
+Below is a table summarizing key malaria statistics for **global**, **sub‑Saharan Africa**, and **Kenya**, along with other regional data points. Each row includes relevant 2023 figures and source citations.
+
+| **Region or Country**                             |     **Estimated Cases (2023)** | **Estimated Deaths (2023)** | **% of Global Cases / Deaths** | **Source**                                                    |
+| ------------------------------------------------- | -----------------------------: | --------------------------: | -----------------------------: | ------------------------------------------------------------- |
+| **Global total**                                  |                  \~263million |                   \~597000 |                  100% / 100% | ([World Health Organization][1])                              |
+| **Sub‑Saharan Africa**                            |                  \~246million |                   \~569000 | \~94% of cases; \~95% deaths | ([World Health Organization][1], [malariaworld.org][2])       |
+| **Nigeria**                                       |           \~70million (≈27%) | Data included in SSA totals |         \~27% of global cases | ([African Leaders Malaria Alliance][3], [beatmalaria.org][4]) |
+| **Dem. Rep. of the Congo**                        |           \~30million (≈12%) |                           — |         \~12% of global cases | ([African Leaders Malaria Alliance][3])                       |
+| **Uganda**                                        |            \~13million (≈5%) |                           — |          \~5% of global cases | ([African Leaders Malaria Alliance][3])                       |
+| **Mozambique**                                    |            \~10million (≈4%) |                           — |          \~4% of global cases | ([African Leaders Malaria Alliance][3])                       |
+| **Kenya** (all population)                        |                              — |                           — |                              — | See row below                                                 |
+| **Kenya** (percent population at risk)            |                              — |                           — |      \~70% population at risk | ([Wikipedia][5])                                              |
+| **Kenya** (incidence per 1000 at risk, 2022)\*\* |                    \~200 cases |                           — |                              — | ([World Bank Open Data][6], [Wikipedia][5])                   |
+| **Kenya** (approx. annual cases & deaths)\*\*     | \~3.5m cases, \~10000 deaths |             \~10000 deaths |                              — | ([ScienceDirect][7])                                        |
+
+### 🧾 Notes and Interpretation:
+
+* **Global total**: Estimated 263 million cases and 597,000 deaths occurred in 2023 globally, as reported by WHO. ([World Health Organization][1])
+* **Sub‑Saharan Africa**: Accounts for approximately 94% of global malaria cases (\~246million) and around 95% of malaria deaths (\~569000) in 2023. ([World Health Organization][1])
+* **Country-specific share**: Nigeria, DRC, Uganda, and Mozambique collectively contribute \~48% of global malaria cases. ([African Leaders Malaria Alliance][3])
+* **Kenya**: Approximately 70% of the population is at risk of malaria. Incidence rate by WHO/World Bank data is about 200 cases per 1,000 population at risk (2022). Estimated national annual burden is \~3.5million cases with \~10,000 deaths per year. ([World Bank Open Data][6])
+
+[1]: https://www.who.int/news-room/fact-sheets/detail/malaria?utm_source=chatgpt.com "Malaria"
+[2]: https://malariaworld.org/blogs/world-malaria-report-2024-addressing-inequity-in-the-global-malaria-response?utm_source=chatgpt.com "World Malaria Report 2024: Addressing inequity in the ..."
+[3]: https://alma2030.org/heads-of-state-and-government/african-union-malaria-progress-reports/2023-africa-malaria-progress-report/?utm_source=chatgpt.com "2023 Africa Malaria Progress Report"
+[4]: https://beatmalaria.org/blog/world-malaria-report-2023-what-you-need-to-know/?utm_source=chatgpt.com "World Malaria Report 2023: What You Need to Know"
+[5]: https://en.wikipedia.org/wiki/Health_in_Kenya?utm_source=chatgpt.com "Health in Kenya"
+[6]: https://data.worldbank.org/indicator/SH.MLR.INCD.P3?locations=ZG&utm_source=chatgpt.com "Incidence of malaria (per 1000 population at risk)"
+[7]: https://www.sciencedirect.com/science/article/pii/S2405673124000631?utm_source=chatgpt.com "Malaria survey data and geospatial suitability mapping for ..."
+
+## Explainable Artificial Intelligence (XAI)
+
+### **What is XAI?**
+
+Explainable Artificial Intelligence (XAI) refers to a set of processes and methods that help human users understand and trust the results and outputs created by machine learning (ML) algorithms. Unlike traditional "black-box" models, where the internal logic and decisions are often opaque, XAI provides **transparency**, **interpretability**, and **accountability** in AI decision-making.
+This workshop aims to build capacity in using interpretable AI/ML models for malaria risk prediction in Kenya. Participants will learn how to develop and deploy machine learning models that are not only accurate but also explainable, ensuring that the insights generated can be trusted and effectively communicated to stakeholders. The focus will be on using R programming language and its rich ecosystem of packages for data analysis, model training, and interpretation.
+
+XAI focuses on answering questions such as:
+
+* *Why did the model make this prediction?*
+* *What factors were most influential?*
+* *How would the prediction change if certain inputs were different?*
+
+Popular R packages for XAI include:
+
+* `DALEX` (Descriptive mAchine Learning EXplanations)
+* `iml` (Interpretable Machine Learning)
+* `lime` (Local Interpretable Model-Agnostic Explanations)
+* `SHAPforxgboost` for SHAP value interpretations
+* `vip` for Variable Importance Plots
+
+### **When and Why Use XAI?**
+
+You should consider using XAI when:
+
+* **Model decisions impact human lives**, such as healthcare and public health.
+* **Stakeholders require transparency** (e.g., government officials, health policy makers).
+* You're using **complex models** (e.g., Random Forest, XGBoost, Neural Networks) and need to **communicate results** clearly to non-technical users.
+* You want to **debug** or **improve** your model by understanding its behavior.
+
+
+### **Why Do We Need XAI in Malaria Modeling?**
+
+1. **High-Stakes Decisions**: Predicting malaria risk affects lives. Health officials must trust the model's logic to take timely actions like allocating resources, distributing bed nets, or planning interventions.
+
+2. **Model Transparency**: Deep learning and ensemble models can offer high accuracy but poor interpretability. XAI bridges this gap by explaining which factors (e.g., rainfall, temperature, age, location) drive predictions.
+
+3. **Trust and Adoption**: For government or NGO use, interpretable models increase trust. Decision-makers are more likely to adopt ML solutions if they understand how predictions are made.
+
+4. **Bias Detection and Fairness**: XAI can help detect and correct unfair or biased model behavior—critical in ensuring equitable malaria interventions across different regions or populations.
+
+5. **Policy Formulation**: By understanding key drivers of malaria risk, XAI informs policy — such as whether to prioritize environmental control, diagnostics, or community health efforts in specific counties.
+
+### **Summary**
+
+XAI is not just a technical tool but a **critical enabler** of **trustworthy AI in healthcare**. In malaria modeling, it helps stakeholders understand the "why" behind predictions, ensures transparency in decision-making, and supports better-targeted and more effective interventions. Integrating XAI in your modeling pipeline makes your AI solutions **interpretable, accountable, and actionable**.
+
+
+## Overview
+
+ - **Objective**: Develop capacity on Malaria Risk Prediction using interpretable ML/AI models 
+ - **Significance**: Improving early detection and intervention strategies
+ - **Approach**: Utilizing R for transparent and explainable predictive modeling
+
+## Data Sources (Synthetic data)
+
+Complex interactions between:
+  - Patient-level factors
+  - Environmental factors
+  - Parasite information
+  
+## Key Data Components
+1. **Patient Information**
+
+   - Age (Betweewn 15-49)
+   - Gender (Male or Female)
+   - Symptoms (e.g., fever, chills, Headache, Nausea, Fatigue, Muscle_Aches)
+   - Malaria test results(Outcome:positive/negative)
+
+2. **Environmental Predictors**
+   - Temperature
+   - Rainfall
+   - Endemic zones(Lake Basin, Highland, Seasonal, Low Risk, Coastal)
+   - Humidity
+
+**NB:** Christiansen-Juchtet el al., 2014, reported that temperature, Rainfall and humidity influence the mosquito’s life cycle for their growth and development. The vector larvae survive only when the environmental condition is conducive and the rate at which mosquitoes bite humans by sucking their blood increases when the environmental conditions are favourable for their survival.  
+  
+3. **Parasite information**
+
+   - Type of malaria parasite(Plasmodium: Vivax, Falciparum, Malariae, Ovale)
+   - Mosquito Density
+   
+4. **Target Variable**
+   - Malaria test result (binary: positive/negative)
+   
+# What is Machine Learning?
+
+Machine Learning (ML) is a branch of Artificial Intelligence (AI) that enables computer systems to automatically learn and improve from experience without being explicitly programmed for each specific task. Instead of following fixed instructions, machine learning algorithms identify patterns within data and use these patterns to make decisions, predictions, or classifications. This learning process involves feeding large amounts of data into an algorithm, which then builds a model that can generalize from the examples it has seen.
+
+<div style='text-align:center;margin:auto;display:block:'><IMG  src=  "D:\New Program\Training Outline\2025-AMMnet_Malaria_Modeling_Workshop-main\AI-chart.png"></div>
+Machine learning is particularly useful in scenarios where traditional programming approaches are impractical due to the complexity or volume of data. It can handle tasks such as image recognition, natural language processing, and predictive analytics, making it a powerful tool in various fields including healthcare, finance, marketing, and more.
+
+## Tyepes of Machine Learning
+There are three main types of machine learning: supervised learning, where the algorithm learns from labeled data; unsupervised learning, where it identifies patterns or groupings in unlabeled data; and reinforcement learning, where it learns through trial and error by receiving feedback in the form of rewards or penalties.
+
+Machine learning is widely used across various domains including healthcare (e.g., disease prediction), finance (e.g., fraud detection), agriculture (e.g., crop yield forecasting), and transportation (e.g., self-driving cars). In the context of public health, ML can help in predicting disease outbreaks, optimizing resource allocation, and improving diagnostic accuracy. As data availability and computational power continue to grow, machine learning is becoming an essential tool in solving complex real-world problems.
+
+ <div style='text-align:center;margin:auto;display:block:'><IMG  src=  "D:\New Program\Training Outline\2025-AMMnet_Malaria_Modeling_Workshop-main\ML_algorithms.png"></div>
+ 
+## Supervised Learning
+
+**Definition:** The model learns from labeled data — i.e., data with both input features and known outputs (Malaria test results).
+
+**Goal:**Predict outcomes for new data based on learned patterns.
+
+**Common Tasks:**
+
+**Classification (predict categories):** e.g., spam detection, disease diagnosis
+
+**Regression (predict continuous values):** e.g., house price prediction, temperature forecasting
+
+**Example:**
+Training a model to predict malaria outcome (Positive/Negative) based on patient-level factors, environmental factors, Parasite information etc
+
+## Unsupervised Learning
+
+**Definition:** The model learns patterns and structures from unlabeled data — no known outputs provided.
+
+**Goal:** Find hidden structure or groupings in data.
+
+**Common Tasks:**
+
+**Clustering:** group similar items (e.g., customer segmentation)
+
+**Dimensionality Reduction:** simplify datasets (e.g., for visualization or preprocessing)
+
+**Example:**Group malaria patient records into distinct types of symptom profiles without predefined labels.
+
+## Reinforcement Learning (RL)
+
+**Definition:**An agent learns by interacting with an environment and receiving rewards or penalties for actions.
+
+**Goal:** Learn a sequence of actions that maximizes cumulative rewards over time.
+
+**Key Concepts:**
+
+**Agent:** the learner/decision-maker
+
+**Environment:** where the agent operates
+
+**Actions:** choices the agent can make
+
+**Reward:** feedback signal for learning
+
+**Policy:** strategy mapping states to actions
+
+**Example:**Training a robot to navigate teaching an AI to play chess or a video game.
+
+**NB:** Machine Learning offers the potential to analyze vast amounts of healthcare data, identify complex patterns, and generate predictions that can be more accurate and efficient than traditional diagnostic methods. However, these models, particularly deep learning approaches, are often criticized for being "black-box" systems, where the rationale behind a prediction is not easily understood by clinicians or patients. 
+
+## Machine Learning Flow chart
+
+  <div style='text-align:center;margin:auto;display:block:'><IMG  src=  "D:\New Program\Training Outline\2025-AMMnet_Malaria_Modeling_Workshop-main\ML_flowchart.png"></div>
+ 
+# What is an AI model?
+
+An AI model is a program that has been trained on a set of data to recognize patterns and make decisions or predictions without additional human intervention. These models use algorithms to process data and accomplish the tasks they are designed for (https://www.ibm.com/think/topics/ai-model)
+
+## Breakdown of how AI models work:
+
+  1. **Modeling:** The first step is creating the model, which uses complex algorithms to analyze data and make decisions based on it
+  
+  2. **Training:**  The model is then "trained" by feeding it with large amounts of data. The more data the model processes, the more accurately it can perform its task
+  
+  3. **Inference:** The final step is inference, where the trained model is used to make predictions or act on new, previously unseen data.
+
+## Explainable AI (XAI)
+Refers to a set of tools and techniques that make the behavior of machine learning models more interpretable and understandable to humans.
+
+**Goals**
+To clarify how and why AI models make certain predictions ensuring that both experts and non-experts can trust and effectively use these insights in real-world applications.
+
+**Why do we Need Explainable AI (XAI)** 
+
+In healthcare, the lack of transparency in machine learning models raises significant concerns. Healthcare professionals require models that not only predict accurately but also explain why a particular decision was made. This is particularly important in scenarios like malaria prediction, where medical decisions directly impact patients' health outcomes. Without explanations, it becomes challenging for clinicians to trust the model's recommendations or make informed decisions based on them.
+
+Explainable AI (XAI) has emerged as a solution to this challenge, aiming to provide interpretability for complex machine learning algorithms. XAI techniques make the decision making process of models more transparent by providing understandable, human-readable explanations of how predictions are made. This is crucial in healthcare, where model interpretability can enhance clinicians' trust in AI-driven predictions, improve patient outcomes through better communication, and ensure ethical accountability.
+
+## Importance of XAI in Malaria Prediction
+
+XAI helps bridge the gap between complex AI technologies and actionable insights for policymakers, healthcare workers, and researchers, allowing them to use AI insights more confidently in planning and intervention.
+
+In healthcare, the stakes are high: AI-driven systems are used to make critical decisions regarding diagnoses, treatment plans, and patient care. For healthcare professionals to trust these systems, they must be able to understand the reasoning behind the recommendations and predictions made by the AI. Key reasons for the importance of explainability in healthcare include:
+
+1. **Trust and Transparency**
+
+   - Stakeholders (e.g., healthcare professionals and policymakers) are more likely to adopt models they understand.
+   - Clinicians and patients are more likely to trust AI-driven decisions if they can understand and verify the reasoning behind them.
+   
+2. **Clinical Decision Support** 
+
+    - Explainable AI can enhance clinical decision-making by offering insights into why a certain diagnosis or treatment was suggested, allowing healthcare providers to incorporate AI recommendations into their decision-making process more effectively. 
+
+3. **Actionable Insights**
+
+   - Helps identify key factors driving malaria spread and outcomes, such as climatic conditions or patient demographics.
+
+4. **Regulatory Compliance**
+
+   - Healthcare institutions are subject to regulations such as HIPAA, GDPR, and FDA standards,which emphasize transparency and patient consent. AI must be able to justify its decisions, particularly when it comes to  sensitive topics such as predicting the likelihood of developing a disease like diabetes, to avoid reinforcing existing biases or discrimination.
+     
+   - Interpretability can meet requirements for explainability in healthcare systems.
+
+     
+5. **Patient Safety**
+
+   - Transparent models enable healthcare professionals to identify potential errors, biases, or flaws in the AI’s predictions, reducing the likelihood of harmful recommendations.       
+   
+## Basic Workflow with DALEX
+
+"DALEX" is powerful tool for interpreting machine learning models. It provides a unified framework for creating model explanations, making it easier to understand both global and local behavior of machine learning models.
+
+1. **Preparing the Malaria Dataset**
+
+  - Before training models, ensure your data is clean and well-prepared. 
+
+2. **Training Machine Learning Models**
+
+  - Use the caret package to train models such as Logistic regression, SVM, Random Forest etc
+
+3. **Model Interpretability Techniques**
+
+**Feature Importance using iml(Interpretable Machine Learning)**
+
+  - Quantifies how much each feature contributes to the model predictions
+    
+  - Identify most critical predictors of malaria risk
+    
+  - Understand complex interactions between variables
+   
+**SHAP (Shapley Additive Explanations)**
+
+SHAP has become one of the most widely used XAI methods due to its consistency and mathematical rigor. In malaria prediction models, SHAP can be used to calculate the exact contribution of each feature to the risk prediction, enabling a clear understanding of which factors are most influential
+
+  - Explain individual predictions with SHAP values.
+    
+  - Explains individual predictions using game theory
+    
+  - Example: Shows how rainfall or temperature affects malaria risk predictions.
+    
+**Local Interpretable Model-Agnostic Explanations (LIME)**
+
+LIME can be applied to explain the reasons behind a specific prediction, such as why a particular patient is predicted to be at risk for malaria.
+
+  - Focuses on explaining individual predictions.
+    
+  - Flexible enough to work with almost any supervised learning model
+    
+  - Generates plots to illustrate feature contributions
+    
+  - Example: Explains why a specific patient was classified as high risk
+    
+**Partial Dependence Plots (PDP)**
+
+PDP show the relationship between a feature and the predicted outcome while keeping other features constant. This can be particularly useful in diabetes prediction models, as it allows clinicians to visualize how changes in a single factor (e.g., glucose levels or BMI) affect the likelihood of diabetes while accounting for other variables. 
+
+  - Understand the relationship between features and predictions.
+    
+  - Visualizes the relationship between features and the target prediction
+    
+  - Understand non-linear relationships
+
+ 
+# Set a working directory 
+The `setwd()` function in R is used to set the working directory, which tells R where to look for files to read and where to save outputs by default. In this example, the path `"D:/New Program/Training Outline/2025_CDAM_WORKSHOP_1"` is set as the working directory. This is especially useful when working with scripts and datasets stored in a specific folder, ensuring consistency and avoiding file path errors. It is good practice to always set the working directory at the beginning of an R script to streamline file handling and avoid confusion when loading or saving files during analysis.
+
+```{r}
+setwd("D:/New Program/Training Outline/2025-AMMnet_Malaria_Modeling_Workshop-main")  # Default location where R looks for files and saves outputs
+```
+
+# Install and load necessary libraries
+In R, libraries are essential collections of functions and datasets that extend R’s base functionality. Before using any function from an external package, you must first install the package (using `install.packages("package_name")`) and then load it into your session using `library(package_name)`. The list of libraries provided supports a wide range of data science tasks. For example, `caret`, `mlbench`, and `e1071` are used for machine learning modeling and evaluation, while `tidyverse`, `psych`, and `ggplot2` assist in data wrangling, exploration, and visualization. Packages like `ROSE` and `smotefamily` are useful for handling imbalanced datasets, and `ROCR` or `pROC` help evaluate models using ROC curves. Advanced interpretation tools such as `lime`, `DALEX`, and `iml` are included for model explainability. Other packages like `rio` and `esquisse` offer convenience in data import/export and GUI plotting, respectively. Always ensure the libraries are installed and compatible with your R version before loading.
+
+**Loading libraries**
+```{r}
+library(caret)         ## for training machine learning models
+library(psych)         ## for description of  data
+library(ggplot2)       ## for data visualization
+library(caretEnsemble) ## enables the creation of ensemble models
+library(tidyverse)     ## for data manipulation
+library(mlbench)       ## for benchmarking ML Models
+library(flextable)     ## to create and style tables
+library(mltools)       ## for hyperparameter tuning
+library(tictoc)        ## for determining the time taken for a model to run
+library(ROSE)          ## for random oversampling
+library(smotefamily)   ## for smote sampling
+library(ROCR)          ## for ROC curve
+library(pROC)          ## for visualizing, smoothing, and comparing ROC curves
+library(e1071)         ## for statistical modeling and  machine learning tasks
+library(class)         ## for classification using k-Nearest Neighbors and other methods
+library(caTools)       ## for splitting data into training and testing sets
+library(MASS)          ## provides plotting functions and datasets
+library(ISLR)          ## for practical applications of statistical learning methods
+library(boot)          ## useful for performing bootstrap resampling
+library(cvTools)       ## contains functions for cross-validation, bootstrapping, & other resampling methods
+library(iml)           ## provide tools to analyze and interpret machine learning models
+library(lime)          ## powerful tools for interpreting machine learning models
+library(DALEX)         ## powerful tool for interpreting machine learning models. 
+library(rio)           ## for easy data import, export(saving) and conversion
+library(esquisse)      ## GUI (Graphical User Interface) tool that allows users to easily create ggplot2 plots interactively
+
+```
+
+# Load and prepare data/Exporatory of the dataset
+
+```{r}
+library(rio) ## for easy data import, export(saving) and conversion
+
+data = import("Malaria Dataset.csv")
+
+head(data)          # for the 1st few rows in the dataset
+#tail(data)          # for the last few rows in the dataset
+
+```
+
+
+# Exploratory Data Analysis (EDA)
+
+Before we start visualizing our data, we need to understand the characteristics of our data. The goal is to get an idea of the data structure and to understand the relationships between variables.
+
+Here are some functions that can help us understand the structure of our data:
+
+```{r}
+dim(data)           # for dimensions of dataset
+
+#summary(data)       # for summary of descriptive statistics
+describe(data)      # for descriptive statistics
+```
+
+## Check for data structure 
+```{r}
+str(data)     
+```
+
+## Convert all character variables to factors
+```{r}
+data[] <- lapply(data, function(x) if(is.character(x)) as.factor(x) else x)
+
+```
+
+## Diagnose the data set
+```{r}
+library(gtsummary)    #create publication-ready summary tables for regression models and descriptive statistics
+library(flextable)    #Creates highly customizable tables suitable for reporting and publication
+library(dlookr)       #Analyzes the structure and quality of the dataset
+
+diagnose(data) |> flextable()
+
+#Explore individual columns/variables
+#unique(data$Region)                          # unique values for single column
+#table(data$Malaria_Result)                           # frequency for a single column
+#table(data$Region, data$Intervention_Type) # frequencies for multiple columns
+```
+
+
+## Check for zero variance predictors:
+```{r}
+nzv <- nearZeroVar(data[,-18], saveMetrics = TRUE)
+print(nzv)
+
+##The results above show that there is no feature with zero variance
+## Remove nzv
+
+#data <- data[, !nzv$nzv]
+#dim(data)
+
+```
+
+## Visualizing the Target Variable (Malaria Test Results)
+```{r, fig.height = 6}
+library(ggplot2)       ## for data visualization
+
+# Plot Target variable using ggplot2 function
+# Sample dataset
+dt <- data.frame(
+  Malaria_Result = c("Negative", "Positive"),
+  Respondent = c(820, 180)) # Replace with actual numbers
+
+# Calculate percentages
+dt1 <- dt %>%
+  mutate(Percentage = Respondent / sum(Respondent) * 100)
+
+# Create the bar plot
+dt1 |> ggplot(aes(x = Malaria_Result, y = Respondent, fill = Malaria_Result)) +
+  geom_bar(stat = "identity", show.legend = TRUE) +
+  geom_text(aes(label = paste0(Respondent, " (", round(Percentage, 1), "%)")),vjust = -0.5, size = 5) +
+  labs(title = "Imbalance Malaria Data",
+       x = "Malaria Test Result",
+       y = "Respondent",
+       fill = "Results") +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) # Align the title to the center
+
+```
+
+# Data Partition for Machine Learning
+```{r}
+library(caret)
+
+set.seed(123)
+
+# Create a partition: 75% for training, 25% for testing
+index <- createDataPartition(data$Malaria_Result,p = 0.75, list = FALSE)
+
+# Create training and testing sets
+train <- data[index, ]
+test <- data[-index, ]
+
+# Get the dimensions of your train and test data
+dim(train)
+dim(test)
+
+```
+
+
+```{r, fig.height=6}
+##frequency distribution of classes of the target variable in the train dataset
+#table(train$Malaria_Result)
+#table(test$Malaria_Result)
+
+# Plot Target variable using ggplot2 function
+# Sample dataset
+dt1 <- data.frame(
+  Malaria_Result = c("Negative", "Positive"),
+  Respondent = c(615, 135)) # Replace with actual numbers
+
+
+# Calculate percentages
+dt1 <- dt1 |>
+  mutate(Percentage = Respondent / sum(Respondent) * 100)
+
+# Create the bar plot
+p1 = dt1 |> ggplot(aes(x = Malaria_Result, y = Respondent, fill = Malaria_Result)) +
+  geom_bar(stat = "identity", show.legend = TRUE) +
+  geom_text(aes(label = paste0(Respondent, " (", round(Percentage, 1), "%)")),vjust = -0.5, size = 5) +
+  labs(title = "Imbalance Malaria Data (Training set)",
+       x = "Malaria Test Result",
+       y = "Respondent",
+       fill = "Results") +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) # Align the title to the center
+print(p1)
+```
+
+# View the models in CARET
+```{r}
+models= getModelInfo()
+names(models)
+```
+
+
+# Resampling techinque (Over-sampling)
+
+The minority class is duplicated (synthetically) until both classes have roughly the same number of samples.
+
+```{r, fig.height= 6}
+library(ROSE)    ## used for balancing imbalanced datasets (e.g., in binary classification)
+
+set.seed(123)    ## ensures reproducibility: Every time you run this code, you get the same random over-sampling result
+
+over<- ovun.sample(Malaria_Result~., data = train, method = "over", N = 1230 )$data # over-samples the minority class to balance the dataset
+# Calculate counts and percentages
+over_summary <- over |>
+  group_by(Malaria_Result) |>
+  summarise(Count = n()) |>
+  mutate(Percent = round(Count / sum(Count) * 100, 1))
+  
+  # Plot
+p2 = ggplot(over, aes(x = Malaria_Result, fill = Malaria_Result)) +
+  geom_bar() +
+  geom_text(data = over_summary, aes(x = Malaria_Result, y = Count, 
+             label = paste0(Count, "(", Percent, "%)")), 
+            vjust = -0.5,     # moves text higher vertically
+            hjust = 0.5,      # centers text horizontally
+            size = 5) +
+labs(title ="Balanced Malaria Data(Training set)",
+     y = "Respondent",
+     x = "Malaria Test Result") +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.5)) # Align the title to the center
+
+print(p2)
+
+```
+
+
+```{r, fig.height=6, fig.width=12}
+library(patchwork)
+library(easystats)
+
+# Display the nested plot
+plots(p1, p2, n_columns = 2, tags = paste("Fig.", 1:23))
+```
+
+# Cross validation technique
+
+**Cross-validation (CV)** is a resampling technique used to evaluate the performance of a machine learning model and test its ability to generalize to unseen data. The idea is to train and test the model on different subsets of the data to reduce bias and variance in performance estimation. It helps in detecting overfitting and selecting better hyperparameters.
+
+  <div style='text-align:center;margin:auto;display:block:'><IMG  src=  "D:\New Program\Training Outline\2025-AMMnet_Malaria_Modeling_Workshop-main\variance_bias.png"></div>
+  
+**Two key contributors to model performance are bias and Variance**
+
+**Bias**: We want prediction that are close to the true value of the outcome we arE trying to predict
+
+**Variance:** We want predictions that do not vary too much around the true value
+
+**NB:**A model that performs well on new data will balance these two
+
+
+**Hyperparameters** are the settings you specify before training a machine learning model. They control the learning process and influence how well the model performs, but they are not learned from the data.
+
+```{r}
+#Creating the train-Control scheme to avoid overfitting & underfitting
+
+library(caret)
+
+control <- trainControl(
+  method = "repeatedcv",     # Use repeated cross-validation
+  number = 10,               # 10-fold cross-validation
+  repeats = 5,               # Repeat the 10-fold CV 5 times
+  classProbs = TRUE,         # Compute class probabilities
+  summaryFunction = twoClassSummary)  # Use metrics like ROC, Sensitivity, Specificity
+
+```
+
+**method = "repeatedcv":** This tells caret::train() to use repeated k-fold cross-validation.
+
+**number = 10:** Specifies 10 folds (i.e., 10-fold cross-validation).
+
+**repeats = 5:** The entire 10-fold process will be repeated 5 times, each with a different random split.
+
+**This setup is useful for:**
+
+   - Reducing variance in the performance estimate.
+
+   - Ensuring the model's performance is stable across different splits of the data.
+   
+   - Getting a more reliable estimate of the model’s accuracy, precision, RMSE, or other metrics.
+
+# Train Machine learning Model
+## Logistic Regression
+
+```{r}
+# Load libraries
+library(caret)               ## for training machine learning models
+library(tictoc)              ## for determining the time taken for a model to run
+
+tic()
+set.seed(123)                ## Ensures that results are reproducible
+
+LRModel <- train(Malaria_Result ~ ., 
+                 data = over, 
+                 method = "glm", 
+                 trControl = control)
+toc()
+LRModel
+```
+
+## Prediction using Logistic Regression model
+```{r}
+LRpred = predict(LRModel,newdata = test)
+
+# Evaluation of the Logistic Regression model performance metrics
+LR_CM <- confusionMatrix(LRpred,as.factor(test$Malaria_Result), positive = "Positive", mode='everything')
+LR_CM
+```
+
+## Combine data into a data frame
+```{r}
+Ground_truth<- test$Malaria_Result
+Predicted <- LRpred
+
+resultLR <- data.frame(Ground_truth, Predicted)
+resultLR$Correct <- resultLR$Ground_truth == resultLR$Predicted
+
+# Add a column for classification results (correct/incorrect)
+resultLR<- data.frame(test, LRpred, resultLR$Correct)
+print(resultLR)
+
+```
+
+
+## Plot of Confusion Matrix of Logistic Regression
+```{r}
+#load required packages
+library(reshape2)
+library(scales)
+
+# Create the confusion matrix
+conf_matrix <- matrix(c(194, 11, 2, 43), nrow = 2, byrow = TRUE)
+
+# Name the rows and columns
+rownames(conf_matrix) <- c("Negative","Positive")
+colnames(conf_matrix) <- c("Negative","Positive")
+
+# Melt the matrix for ggplot
+conf_df <- melt(conf_matrix)
+
+# Plot
+ggplot(conf_df, aes(x = Var2, y = Var1, fill = value)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = value), color = "red", size = 6) +
+  scale_fill_gradient(low = "white", high = "purple") +
+  labs(title = "Logistic Regreession Confusion Matrix", x = "Predicted label", y = "True label") +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    axis.title.x = element_text(face = "bold"),
+    axis.title.y = element_text(face = "bold"),
+    axis.text = element_text(face = "bold"))
+
+```
+
+## Model performance metric for classification
+**Confusion matrix **: is a performance evaluation tool used for classification models. It shows how well the model's predicted classes match the actual classes.
+
+ <div style='text-align:center;margin:auto;display:block:'><IMG  src=  "C:\Users\Admin\Documents\2025_CDAM_WORKSHOP_1\confusion_matrix.png"></div>
+ 
+********************************************************************************
+**Accuracy: The proportion of all predictions that are correct ** used to determine the performance of the Algorithms
+
+$$
+\text{Accuracy} = \frac{TP + TN}{TP + FP + FN + TN} =\frac{43 + 194}{43 + 11 + 2 + 194} = 0.948
+$$ 
+
+**Interpretation:**
+
+   - How often the classifier is correct overall.
+   
+   -⚠️ Can be misleading if classes are imbalanced.
+   
+********************************************************************************
+**True Positive Rate (TPR): Also known as sensitivity or recall** 
+
+   - It is the ratio of correctly predicted positive observations to the actual positives. 
+
+$$
+\text{Sensitivity} = \frac{TP}{TP + FN} = 0.956
+$$
+
+where TP is True Positives and FN is False Negatives.
+
+**Interpretation:**
+
+   - Of all the true positive cases, how many did the model catch?
+  
+   - 📌 Important in medical diagnosis, fraud detection.
+   
+********************************************************************************
+**False Positive Rate (FPR). Also known as specificity **
+
+   - It is the ratio of incorrectly predicted positive observations to the actual negatives.
+   
+$$
+\text{Specificity} = \frac{TN}{TN + FP} = 0.946
+$$
+ 
+
+where FP is False Positives and TN is True Negatives.
+
+**Interpretation:**
+
+   - Of all the true negative cases, how many did the model correctly identify?
+
+   - 📌 Important to minimize false alarms.
+   
+
+********************************************************************************
+**Precision: The proportion of predicted positives that are actually positive**
+
+used to test the correctness of the model when it gives a positive outcome
+
+$$
+\text{Precision} = \frac{TP}{TP + FP} = 0.796
+$$
+
+**Interpretation:**
+
+  - How trustworthy are the positive predictions?
+
+  -📌 Important when false positives are costly (e.g., spam filters, cancer screening, malaria detection).
+
+********************************************************************************
+
+**F1 score: The harmonic mean of precision and recall. It balances the two when both are important.**
+
+Used to assess the number of variables that are missing in the predictions which are positive target
+
+$$
+F_1 Score = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = 0.869
+$$
+
+**Interpretation:**
+
+   - F1 reaches its best value at 1 (perfect precision and recall) and worst at 0.
+
+   - 📌 Useful in imbalanced classification tasks.
+
+********************************************************************************
+
+## Importance of features in a Logistic regression Model
+
+```{R}
+# Show relative importance of features
+# vip::vip(LRModel)
+
+# Alternatively using ggplot function
+var_imp <-varImp(LRModel)
+ggplot(var_imp, aes(x = reorder(Variable, Importance), y = importance)) +
+  geom_bar(stat = "identity", fill = "tomato") +
+  coord_flip() +
+  xlab("Variable") +
+  ylab("Importance") +
+  ggtitle("Feature Importance Plot for LR Model") +
+  theme(plot.title = element_text(hjust = 0.5)) # Align the title to the center
+
+```
+
+### Prepare data for explain() function
+Converts the target variable from categorical ("Positive"/"Negative") to numeric (1=for Positive, 0=otherwise). Required for many ML models and for DALEX to interpret the output as binary classification.
+```{R}
+library(DALEX)  ## powerful tool for interpreting machine learning models.
+train$Malaria_Result <- ifelse(train$Malaria_Result == "Positive", 1, 0) 
+```
+
+### Create the explainer Object
+This creates an explainer1 object used by the DALEX and ingredients packages for interpretability methods
+```{r}
+explainer_1 <- explain(model = LRModel,
+                     data = train[, -which(names(train) =="Malaria_Result")],  # Exclude the target column
+                     y = train$Malaria_Result,                                 # Target values as vector
+                     label = "Local Explanation with DALEX for Logistics Regression")
+```
+
+```{r}
+# Select an instance to explain from test set or new unseen data 
+
+set.seed(123)
+new_observation_1 <- test[3, -which(names(test)=="Malaria_Result")]  # Select a test instance
+new_observation_1
+```
+
+### Break Down explanation for the instance
+```{r}
+local_explanation_1 <- predict_parts(explainer_1, new_observation_1)
+
+# Plot local explanation
+plot(local_explanation_1)
+```
+
+## Overview
+The graph presents a local explanation of a RF model using the DALEX package. It visualizes
+how different predictor variables contribute to the prediction for a specific instance. The prediction is
+represented by the bar on the right, and the contributions of each variable are shown as horizontal bars.
+
+## Breakdown of Contributions
+• Intercept: This baseline value represents the model’s prediction when all predictor variables are zero
+ or absent. In this case, the intercept is xxxxxx
+ 
+• Predictor Variables: Each predictor variable’s contribution is shown as a bar. The color indicates the
+ direction of the contribution:
+ 
+• Green: Positive contribution, meaning the variable increases the prediction.
+
+• Red: Negative contribution, meaning the variable decreases the prediction.
+
+• The length of the bar represents the magnitude of the contribution.
+
+## Overall Prediction
+
+Summing up all the contributions (intercept + predictor variables), we arrive at the final prediction of xxxx
+This value represents the probability of a positive outcome, as RF model typically output probabilities.
+
+This graph provides a valuable tool for understanding how a RF model arrives at a specific prediction. It highlights the relative importance of different predictor variables and their impact on the final outcome.
+
+However, it is essential to consider the limitations and interpret the results in conjunction with other model evaluation metrics
+
+## SHAP(SHapley Additive exPlanations)
+
+The Shapley value helps explain how much each feature contributes to the prediction made by a machine
+learning model. It provides a way to fairly distribute the “credit” for the model’s output across all input
+features. By visualizing the SHAP plot, you can understand not only which features are important, but also
+how specific feature values that are driving predictions for individual cases.
+
+## SHAP explanation
+
+```{r}
+shap_values_1 <- predict_parts(explainer_1, new_observation_1, type = "shap")
+
+plot(shap_values_1)
+
+```
+
+## Overview 
+
+1. Leftward(negative): Indicates the feature is pushing the model prediction towards a negative class
+
+2. Larger absolute SHAP values mean a feature has a stronger influence on the prediction.
+
+3. Smaller SHAP values (close to zero) indicate that a feature has minimal influence on the model’s output for
+that instance
+
+## Partial Dependence Plots (PDP)
+
+PDP show the relationship between a feature and the predicted outcome while keeping other features constant. This can be particularly useful in diabetes prediction models, as it allows clinicians to visualize how changes in a single factor (e.g., glucose levels or BMI) affect the likelihood of diabetes while accounting for other variables. 
+
+  - Understand the relationship between features and predictions.
+    
+  - Visualizes the relationship between features and the target prediction
+    
+  - Understand non-linear relationships
+
+### Partial Dependence Plot for Temperature
+```{r}
+pdp <- model_profile(explainer_1, variables = "Temperature", type = "partial")
+plot(pdp)
+```
+
+### Partial Dependence Plot for Humidity
+```{r}
+pdp <- model_profile(explainer_1, variables = "Humidity", type = "partial")
+plot(pdp)
+```
+
+# Random Forest 
+
+This is an ensemble learning method that combines multiple decision trees to improve prediction accuracy and reduce variance.
+
+## mtry
+This parameter controls the number of features randomly chosen as candidates for splitting a node in each tree.
+
+## Training the RF model
+```{R}
+# Load libraries
+library(caret)
+
+set.seed(123)
+tuneGrid_rf <- expand.grid(mtry = c(2, 4, 6, 8, 12))
+
+tic()
+RFModel <- train(Malaria_Result~., 
+                 data=over, 
+                 method="rf", 
+                 trControl=control, 
+                 tuneGrid=tuneGrid_rf)
+toc()
+RFModel
+#plot(RFModel)
+```
+
+## Prediction & Evaluation of the RF model performance metrics
+
+```{R}
+# Prediction using RF model
+RFpred=predict(RFModel,newdata = test)
+
+# Evaluation of the RF model performance metrics
+RF_CM<- confusionMatrix(RFpred,as.factor(test$Malaria_Result), positive = "Positive", mode='everything')
+RF_CM
+
+```
+
+## Plot of Confusion Matrix of Random Forest
+```{r}
+#load required packages
+library(reshape2)
+library(scales)
+
+# Create the confusion matrix
+conf_matrix <- matrix(c(201, 5, 4, 40), nrow = 2, byrow = TRUE)
+
+# Name the rows and columns
+rownames(conf_matrix) <- c("Negative","Positive")
+colnames(conf_matrix) <- c("Negative","Positive")
+
+# Melt the matrix for ggplot
+conf_df <- melt(conf_matrix)
+
+# Plot
+ggplot(conf_df, aes(x = Var2, y = Var1, fill = value)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = value), color = "black", size = 6) +
+  scale_fill_gradient(low = "white", high = "purple") +
+  labs(title = "Random Forest Confusion Matrix", x = "Predicted label", y = "True label") +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold"),
+    axis.title.x = element_text(face = "bold"),
+    axis.title.y = element_text(face = "bold"),
+    axis.text = element_text(face = "bold"))
+```
+
+## Importance of features in a Random Model
+
+```{R}
+# Show relative importance of features
+# vip::vip(RFModel)
+
+# Alternatively using ggplot function
+var_imp <-varImp(RFModel)
+ggplot(var_imp, aes(x = reorder(Variable, Importance), y = importance)) +
+  geom_bar(stat = "identity", fill = "tomato") +
+  coord_flip() +
+  xlab("Variable") +
+  ylab("Importance") +
+  ggtitle("Feature Importance Plot for RF Model") +
+  theme(plot.title = element_text(hjust = 0.5)) # Align the title to the center
+
+```
+
+## Prepare data for explain() function
+Converts the target variable from categorical ("Positive"/"Negative") to numeric (1 for Positive, 0 otherwise). Required for many ML models and for DALEX to interpret the output as binary classification.
+```{R}
+library(DALEX)
+train$Malaria_Result <- ifelse(train$Malaria_Result == "Positive", 1, 0) 
+```
+
+### Create the explainer Object
+This creates an explainer object used by the DALEX and ingredients packages for interpretability methods
+```{r}
+explainer_2 <- explain(model = RFModel,
+                     data = train[, -which(names(train) =="Malaria_Result")],  # Exclude the target column
+                     y = train$Malaria_Result,                                 # Target values as vector
+                     label = "Local Explanation with DALEX for Random Forest")
+```
+
+### Select an instance to explain
+```{r}
+new_observation_2 <- test[1, -which(names(test)=="Malaria_Result")]  # Select a test instance
+new_observation_2
+```
+
+```{r}
+head(test)
+```
+
+### Break Down explanation for the instance
+```{r}
+local_explanation_2 <- predict_parts(explainer_2, new_observation_2)
+
+# Plot local explanation
+plot(local_explanation_2)
+```
+
+## Overview
+
+The graph presents a local explanation of a RF model using the DALEX package. It visualizes
+how different predictor variables contribute to the prediction for a specific instance. The prediction is
+represented by the bar on the right, and the contributions of each variable are shown as horizontal bars.
+
+## Breakdown of Contributions
+
+• Intercept: This baseline value represents the model’s prediction when all predictor variables are zero
+ or absent. In this case, the intercept is 0.221
+ 
+• Predictor Variables: Each predictor variable’s contribution is shown as a bar. The color indicates the
+ direction of the contribution:
+ 
+• Green: Positive contribution, meaning the variable increases the prediction.
+
+• Red: Negative contribution, meaning the variable decreases the prediction.
+
+• The length of the bar represents the magnitude of the contribution.
+
+## Overall Prediction
+Summing up all the contributions (intercept + predictor variables), we arrive at the final prediction of 0.95.
+This value represents the probability of a positive outcome, as RF model typically output probabilities.
+
+This graph provides a valuable tool for understanding how a RF model arrives at a specific prediction. It highlights the relative importance of different predictor variables and their impact on the final outcome.
+
+However, it is essential to consider the limitations and interpret the results in conjunction with other model evaluation metrics
+ 
+## SHAP(SHapley Additive exPlanations)
+
+The Shapley value helps explain how much each feature contributes to the prediction made by a machine
+learning model. It provides a way to fairly distribute the “credit” for the model’s output across all input
+features. By visualizing the SHAP plot, you can understand not only which features are important, but also
+how specific feature values that are driving predictions for individual cases.
+
+## SHAP explanation
+
+```{r}
+shap_values_2 <- predict_parts(explainer_2, new_observation_2, type = "shap")
+
+plot(shap_values_2)
+
+```
+
+## Overview 
+
+1. Leftward(negative): Indicates the feature is pushing the model prediction towards a negative class
+
+2. Larger absolute SHAP values mean a feature has a stronger influence on the prediction.
+
+3. Smaller SHAP values (close to zero) indicate that a feature has minimal influence on the model’s output for
+that instance
+
+## Partial Dependence Plots (PDP)
+
+PDP show the relationship between a feature and the predicted outcome while keeping other features constant. This can be particularly useful in diabetes prediction models, as it allows clinicians to visualize how changes in a single factor (e.g., glucose levels or BMI) affect the likelihood of diabetes while accounting for other variables. 
+
+  - Understand the relationship between features and predictions.
+    
+  - Visualizes the relationship between features and the target prediction
+    
+  - Understand non-linear relationships
+
+### Partial Dependence Plot for Humidity
+```{r}
+pdp <- model_profile(explainer_2, variables = "Humidity", type = "partial")
+plot(pdp)
+```
+
+
+**ASSIGNMENT(Try for other Models)**
+NB: You can try other models like SVM, KNN, Naive Baiyes, XGBoost, LightGBM, CatBoost, etc. by following the same pattern as above.
+
+
+

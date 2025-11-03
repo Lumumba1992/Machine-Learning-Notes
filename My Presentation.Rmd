@@ -1,0 +1,615 @@
+---
+title:  "2025 CHUKA UNIVERSITY-AMMNET WORKSHOP ON MALARIA MODELING"
+author:
+- name: V.W. LUMUMBA
+  affiliation: Chuka University, Kenya
+#institute: CDAM
+date: "`r Sys.Date()`"
+output:
+  rmdformats::readthedown:
+    highlight: 
+    use_bookdown: TRUE
+    code_folding: hide 
+vignette: >
+  %\VignetteEngine{knitr::rmarkdown}
+editor_options: 
+  chunk_output_type: inline
+categories: ["R"]
+#bibliography: bibliography.bib
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+	echo = TRUE,
+	fig.height = 4,
+	fig.width = 8,
+	message = FALSE,
+	warning = FALSE,
+	comment = NA)
+
+```
+
+
+ <div style='text-align:center;margin:auto;display:block:'><IMG  src=  "D:\New Program\Training Outline\2025-AMMnet_Malaria_Modeling_Workshop-main\LogoF.PNG"></div>
+ 
+ <div style='text-align:center;font-weight:bold;font-size:25px;color:blue;'>Malaria Risk Prediction in Kenya using Artificial Intelligence and Machine Learning Models </div>
+
+ <div style='text-align:center;font-weight:bold;font-size:20px;color:blue;'> Date: 7th August 2025 (Thursday) - 8th August 2025 (Friday)</div>
+  
+ <div style='text-align:center;font-weight:bold;font-size:20px;color:purple;'> Venue: Center for Data Analytics & Modeling, Chuka University - Kenya</div>
+ 
+ <div style='text-align:center;font-weight:bold;font-size:25px;color:red;'>Facilitator: Prof. Muriithi D.K, Prof. Okongo M.O, Lumumba V. W </div>
+
+# Set a working directory 
+The `setwd()` function in R is used to set the working directory, which tells R where to look for files to read and where to save outputs by default. In this example, the path `"D:/New Program/Training Outline/2025_CDAM_WORKSHOP_1"` is set as the working directory. This is especially useful when working with scripts and datasets stored in a specific folder, ensuring consistency and avoiding file path errors. It is good practice to always set the working directory at the beginning of an R script to streamline file handling and avoid confusion when loading or saving files during analysis.
+
+```{r}
+setwd("D:/New Program/Training Outline/2025-AMMnet_Malaria_Modeling_Workshop-main")  # Default location where R looks for files and saves outputs
+```
+
+# Install and load necessary libraries
+In R, libraries are essential collections of functions and datasets that extend R’s base functionality. Before using any function from an external package, you must first install the package (using `install.packages("package_name")`) and then load it into your session using `library(package_name)`. The list of libraries provided supports a wide range of data science tasks. For example, `caret`, `mlbench`, and `e1071` are used for machine learning modeling and evaluation, while `tidyverse`, `psych`, and `ggplot2` assist in data wrangling, exploration, and visualization. Packages like `ROSE` and `smotefamily` are useful for handling imbalanced datasets, and `ROCR` or `pROC` help evaluate models using ROC curves. Advanced interpretation tools such as `lime`, `DALEX`, and `iml` are included for model explainability. Other packages like `rio` and `esquisse` offer convenience in data import/export and GUI plotting, respectively. Always ensure the libraries are installed and compatible with your R version before loading.
+
+**Loading libraries**
+```{r}
+library(caret)         ## for training machine learning models
+library(psych)         ## for description of  data
+library(ggplot2)       ## for data visualization
+library(caretEnsemble) ## enables the creation of ensemble models
+library(tidyverse)     ## for data manipulation
+library(mlbench)       ## for benchmarking ML Models
+library(flextable)     ## to create and style tables
+library(mltools)       ## for hyperparameter tuning
+library(tictoc)        ## for determining the time taken for a model to run
+library(ROSE)          ## for random oversampling
+library(smotefamily)   ## for smote sampling
+library(ROCR)          ## for ROC curve
+library(pROC)          ## for visualizing, smoothing, and comparing ROC curves
+library(e1071)         ## for statistical modeling and  machine learning tasks
+library(class)         ## for classification using k-Nearest Neighbors and other methods
+library(caTools)       ## for splitting data into training and testing sets
+library(MASS)          ## provides plotting functions and datasets
+library(ISLR)          ## for practical applications of statistical learning methods
+library(boot)          ## useful for performing bootstrap resampling
+library(cvTools)       ## contains functions for cross-validation, bootstrapping, & other resampling methods
+library(iml)           ## provide tools to analyze and interpret machine learning models
+library(lime)          ## powerful tools for interpreting machine learning models
+library(DALEX)         ## powerful tool for interpreting machine learning models. 
+library(rio)           ## for easy data import, export(saving) and conversion
+library(esquisse)      ## GUI (Graphical User Interface) tool that allows users to easily create ggplot2 plots interactively
+
+```
+
+# Load and prepare data/Exporatory of the dataset
+
+```{r}
+library(rio) ## for easy data import, export(saving) and conversion
+
+data = import("Malaria Dataset.csv")
+
+head(data)          # for the 1st few rows in the dataset
+#tail(data)          # for the last few rows in the dataset
+
+```
+
+# Exploratory Data Analysis (EDA)
+
+Before we start visualizing our data, we need to understand the characteristics of our data. The goal is to get an idea of the data structure and to understand the relationships between variables.
+
+Here are some functions that can help us understand the structure of our data:
+
+```{r}
+#dim(data)           # for dimensions of dataset
+
+#summary(data)       # for summary of descriptive statistics
+#describe(data)      # for descriptive statistics
+
+
+```
+
+## Check for data structure 
+```{r}
+str(data)     
+```
+
+## Convert all character variables to factors
+```{r}
+data[] <- lapply(data, function(x) if(is.character(x)) as.factor(x) else x)
+
+```
+
+## Diagnose the data set
+```{r}
+library(gtsummary)    #create publication-ready summary tables for regression models and descriptive statistics
+library(flextable)    #Creates highly customizable tables suitable for reporting and publication
+library(dlookr)       #Analyzes the structure and quality of the dataset
+
+diagnose(data) |> flextable()
+
+#Explore individual columns/variables
+#unique(data$Region)                          # unique values for single column
+#table(data$Malaria_Result)                           # frequency for a single column
+#table(data$Region, data$Intervention_Type) # frequencies for multiple columns
+```
+
+
+## Check for zero variance predictors:
+```{r}
+nzv <- nearZeroVar(data[,-18], saveMetrics = TRUE)
+print(nzv)
+
+##The results above show that there is no feature with zero variance
+## Remove nzv
+
+#data <- data[, !nzv$nzv]
+#dim(data)
+
+```
+
+## Visualizing the Target Variable (Malaria Test Results)
+```{r, fig.height = 6}
+library(ggplot2)       ## for data visualization
+
+# Plot Target variable using ggplot2 function
+# Sample dataset
+dt <- data.frame(
+  Malaria_Result = c("Negative", "Positive"),
+  Respondent = c(820, 180)) # Replace with actual numbers
+
+# Calculate percentages
+dt1 <- dt %>%
+  mutate(Percentage = Respondent / sum(Respondent) * 100)
+
+# Create the bar plot
+dt1 |> ggplot(aes(x = Malaria_Result, y = Respondent, fill = Malaria_Result)) +
+  geom_bar(stat = "identity", show.legend = TRUE) +
+  geom_text(aes(label = paste0(Respondent, " (", round(Percentage, 1), "%)")),vjust = -0.5, size = 5) +
+  labs(title = "Imbalance Malaria Data",
+       x = "Malaria Test Result",
+       y = "Respondent",
+       fill = "Results") +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) # Align the title to the center
+
+```
+
+# Data Partition for Machine Learning
+```{r}
+library(caret)
+
+set.seed(123)
+
+# Create a partition: 75% for training, 25% for testing
+index <- createDataPartition(data$Malaria_Result,p = 0.75, list = FALSE)
+
+# Create training and testing sets
+train <- data[index, ]
+test <- data[-index, ]
+
+# Get the dimensions of your train and test data
+dim(train)
+dim(test)
+
+```
+
+
+```{r, fig.height=6}
+##frequency distribution of classes of the target variable in the train dataset
+#table(train$Malaria_Result)
+#table(test$Malaria_Result)
+
+# Plot Target variable using ggplot2 function
+# Sample dataset
+dt1 <- data.frame(
+  Malaria_Result = c("Negative", "Positive"),
+  Respondent = c(615, 135)) # Replace with actual numbers
+
+
+# Calculate percentages
+dt1 <- dt1 |>
+  mutate(Percentage = Respondent / sum(Respondent) * 100)
+
+# Create the bar plot
+p1 = dt1 |> ggplot(aes(x = Malaria_Result, y = Respondent, fill = Malaria_Result)) +
+  geom_bar(stat = "identity", show.legend = TRUE) +
+  geom_text(aes(label = paste0(Respondent, " (", round(Percentage, 1), "%)")),vjust = -0.5, size = 5) +
+  labs(title = "Imbalance Malaria Data (Training set)",
+       x = "Malaria Test Result",
+       y = "Respondent",
+       fill = "Results") +
+  theme_minimal() +
+  theme(plot.title = element_text(hjust = 0.5)) # Align the title to the center
+print(p1)
+```
+
+# View the models in CARET
+```{r}
+models= getModelInfo()
+#names(models)
+```
+
+
+# Resampling techinque (Over-sampling)
+
+The minority class is duplicated (synthetically) until both classes have roughly the same number of samples.
+
+```{r, fig.height= 6}
+library(ROSE)    ## used for balancing imbalanced datasets (e.g., in binary classification)
+
+set.seed(123)    ## ensures reproducibility: Every time you run this code, you get the same random over-sampling result
+
+over<- ovun.sample(Malaria_Result~., data = train, method = "over", N = 1230 )$data # over-samples the minority class to balance the dataset
+# Calculate counts and percentages
+over_summary <- over |>
+  group_by(Malaria_Result) |>
+  summarise(Count = n()) |>
+  mutate(Percent = round(Count / sum(Count) * 100, 1))
+  
+  # Plot
+p2 = ggplot(over, aes(x = Malaria_Result, fill = Malaria_Result)) +
+  geom_bar() +
+  geom_text(data = over_summary, aes(x = Malaria_Result, y = Count, 
+             label = paste0(Count, "(", Percent, "%)")), 
+            vjust = -0.5,     # moves text higher vertically
+            hjust = 0.5,      # centers text horizontally
+            size = 5) +
+labs(title ="Balanced Malaria Data(Training set)",
+     y = "Respondent",
+     x = "Malaria Test Result") +
+  theme_classic() +
+  theme(plot.title = element_text(hjust = 0.5)) # Align the title to the center
+
+print(p2)
+
+```
+
+
+```{r, fig.height=6, fig.width=12}
+library(patchwork)
+library(easystats)
+
+# Display the nested plot
+plots(p1, p2, n_columns = 2, tags = paste("Fig.", 1:23))
+```
+
+# Cross validation technique
+
+**Cross-validation (CV)** is a resampling technique used to evaluate the performance of a machine learning model and test its ability to generalize to unseen data. The idea is to train and test the model on different subsets of the data to reduce bias and variance in performance estimation. It helps in detecting overfitting and selecting better hyperparameters.
+  
+**Two key contributors to model performance are bias and Variance**
+
+**Bias**: We want prediction that are close to the true value of the outcome we arE trying to predict
+
+**Variance:** We want predictions that do not vary too much around the true value
+
+**NB:**A model that performs well on new data will balance these two
+
+
+**Hyperparameters** are the settings you specify before training a machine learning model. They control the learning process and influence how well the model performs, but they are not learned from the data.
+
+```{r}
+#Creating the train-Control scheme to avoid overfitting & underfitting
+
+library(caret)
+
+control <- trainControl(
+  method = "repeatedcv",     # Use repeated cross-validation
+  number = 10,               # 10-fold cross-validation
+  repeats = 5,               # Repeat the 10-fold CV 5 times
+  classProbs = TRUE,         # Compute class probabilities
+  summaryFunction = twoClassSummary)  # Use metrics like ROC, Sensitivity, Specificity
+
+```
+
+**method = "repeatedcv":** This tells caret::train() to use repeated k-fold cross-validation.
+
+**number = 10:** Specifies 10 folds (i.e., 10-fold cross-validation).
+
+**repeats = 5:** The entire 10-fold process will be repeated 5 times, each with a different random split.
+
+**This setup is useful for:**
+
+   - Reducing variance in the performance estimate.
+
+   - Ensuring the model's performance is stable across different splits of the data.
+   
+   - Getting a more reliable estimate of the model’s accuracy, precision, RMSE, or other metrics.
+
+# Train Machine learning Model
+
+## Support Vector Machine (SVM)
+### 🔍 What is an SVM Model?
+
+**SVM (Support Vector Machine)** is a **supervised machine learning algorithm** used for:
+
+* **Classification** (binary and multi-class)
+* **Regression** (called Support Vector Regression, or SVR)
+* **Outlier detection**
+
+But it is most **popular** and widely used for **classification problems**.
+
+### ✅ Basic Idea of SVM
+
+SVM tries to find the **best decision boundary (or hyperplane)** that separates different classes **with the largest margin**.
+
+#### Example (Binary Classification):
+
+Imagine a dataset with two classes (red and blue points). There are **many possible lines (or hyperplanes)** that can separate them, but:
+
+👉 **SVM finds the one with the **maximum margin** – the widest possible gap between the classes.**
+
+### 📏 Key Concepts in SVM
+
+#### 1. **Hyperplane**:
+
+* A decision boundary that separates classes.
+* In 2D: it's a line.
+* In 3D: it's a plane.
+* In higher dimensions: it's called a *hyperplane*.
+
+#### 2. **Margin**:
+
+* The distance between the hyperplane and the **closest data points** from each class.
+* **Support vectors** are the points **closest to the margin**, and they **"support" the hyperplane**.
+
+#### 3. **Support Vectors**:
+
+* These are the most important data points that lie closest to the decision boundary.
+* Removing them would change the position of the hyperplane.
+* The model only depends on them.
+
+### 💡 Why is SVM Powerful?
+
+* Works well in **high-dimensional spaces**.
+* Still effective when **number of features > number of samples**.
+* Can handle **non-linear classification** using the **kernel trick**.
+
+### ⚙️ Linear vs. Non-linear SVM
+
+#### 🔸 Linear SVM:
+
+* Used when data is **linearly separable**.
+* Finds a straight line (or plane) to separate classes.
+
+#### 🔸 Non-linear SVM (Using Kernel Trick):
+
+* Real-world data is often **not linearly separable**.
+* SVM uses a **kernel function** to **map data into a higher-dimensional space**, where a linear hyperplane can separate them.
+
+### 🔁 Common **Kernel Functions** in SVM
+
+| Kernel             | Formula                                 | Use Case                                              |
+| ------------------ | --------------------------------------- | ----------------------------------------------------- |
+| **Linear**         | $K(x, x') = x^T x'$                     | When data is linearly separable                       |
+| **Polynomial**     | $K(x, x') = (x^T x' + c)^d$             | When interaction between features is important        |
+| **RBF (Gaussian)** | $K(x, x') = \exp(-\gamma \|x - x'\|^2)$ | Popular for most problems; handles non-linearity well |
+| **Sigmoid**        | $K(x, x') = \tanh(\alpha x^T x' + c)$   | Similar to neural networks                            |
+
+### 📊 SVM in Practice (Binary Classification)
+
+#### Example: Spam vs. Non-Spam Email
+
+* Features: Email content, sender, frequency of words
+* SVM will learn a decision boundary that separates **spam** from **non-spam** using maximum margin.
+
+### 🧠 SVM Workflow Summary
+
+1. Input: Labeled training data
+2. Choose a kernel (linear or non-linear)
+3. Tune hyperparameters (C, γ for RBF, etc.)
+4. Fit the SVM model
+5. Make predictions on new data
+
+### 🧾 Summary
+
+| Term                | Explanation                                                                           |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| **SVM**             | Supervised ML model for classification and regression                                 |
+| **Goal**            | Find the best separating hyperplane with the largest margin                           |
+| **Support Vectors** | Points closest to the boundary; they define the decision boundary                     |
+| **Kernel Trick**    | A way to handle non-linearly separable data by transforming it into higher dimensions |
+
+Would you like a diagram or visualization of how SVM works (e.g., decision boundaries, support vectors)?
+
+
+## SVM Parameters (Sigma and C)
+In Support Vector Machines (SVM), especially in **non-linear classification using kernel functions**, two important hyperparameters are:
+
+* **C** (regularization parameter)
+* **σ (sigma)**, often used in **RBF (Radial Basis Function) kernel**, which is closely related to **γ (gamma)**
+
+Let’s explain each in detail:
+
+### 🔹 1. **C (Regularization Parameter)**
+
+#### 🔸 Meaning:
+
+* **C** controls the trade-off between achieving a **low training error** and a **low testing error** (generalization).
+* It determines **how much penalty** the model applies to misclassified training points.
+
+#### 🔸 How it works:
+
+* **Small C**:
+
+  * Allows **more misclassifications**.
+  * The margin will be **wider**, promoting generalization.
+  * It’s a **soft margin** SVM.
+  * Can help in noisy datasets or when you want a simpler model.
+* **Large C**:
+
+  * **Penalizes misclassifications heavily**.
+  * The model tries to classify all training points correctly.
+  * Results in a **smaller margin**.
+  * Can **overfit** the training data.
+
+#### 🔸 Mathematical View:
+
+In the SVM optimization problem:
+
+$$
+\min_{w,b,\xi} \left( \frac{1}{2} \|w\|^2 + C \sum_{i=1}^{n} \xi_i \right)
+$$
+
+* $\xi_i$: slack variable (penalty for misclassification)
+* **C** controls how much importance we place on minimizing these $\xi_i$'s.
+
+### 🔹 2. **σ (Sigma)** in RBF Kernel (or its inverse, **γ (gamma)**)
+
+#### 🔸 RBF Kernel Formula:
+
+The **Radial Basis Function (RBF)** kernel is:
+
+$$
+K(x, x') = \exp\left(-\frac{\|x - x'\|^2}{2\sigma^2}\right)
+$$
+
+However, in many SVM implementations (like in `scikit-learn`), it’s expressed in terms of:
+
+$$
+K(x, x') = \exp\left(-\gamma \|x - x'\|^2\right)
+$$
+
+Where:
+
+$$
+\gamma = \frac{1}{2\sigma^2}
+$$
+
+So, **σ and γ are inversely related**.
+
+#### 🔸 Meaning of σ / γ:
+
+* **σ (or γ)** controls the **influence of a single training example**.
+* In practical terms:
+
+  * **Small σ (or large γ)**: Each training point has **narrow influence**. This results in **more complex, curvy decision boundaries**. Risk of **overfitting**.
+  * **Large σ (or small γ)**: Each point has **broad influence**, resulting in **smoother, simpler boundaries**. Risk of **underfitting**.
+
+#### 🔸 Visual Intuition:
+
+| Gamma (γ) | Sigma (σ) | Influence of points | Model behavior    |
+| --------- | --------- | ------------------- | ----------------- |
+| Large     | Small     | Narrow              | Overfits, complex |
+| Small     | Large     | Broad               | Underfits, smooth |
+
+
+### 🔹 Combined Effect of C and σ
+
+* **High C + Low σ**: Very complex model, fits training data well, **high risk of overfitting**.
+* **Low C + High σ**: Very simple model, may underfit the data.
+* **Good tuning (via GridSearchCV, etc.)** is essential to find the best balance.
+
+### 🔹 Summary Table
+
+| Parameter     | Role                   | Effect                                                                                                                                |
+| ------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **C**         | Regularization         | Controls the trade-off between margin size and misclassification. High C → hard margin; Low C → soft margin.                          |
+| **σ** / **γ** | Kernel parameter (RBF) | Controls how far the influence of each support vector reaches. Low σ / High γ → overfitting risk. High σ / Low γ → underfitting risk. |
+
+
+# k-Nearest Neighbors (KNN)
+### 🔍 What is KNN (K-Nearest Neighbors)?
+
+**K-Nearest Neighbors (KNN)** is a **supervised machine learning algorithm** used for:
+
+* **Classification** (most common)
+* **Regression** (less common)
+
+It is one of the **simplest** and most **intuitive** ML algorithms.
+
+### ✅ What KNN Does
+
+* Given a **new data point**, KNN finds the **‘K’ nearest data points (neighbors)** from the training set.
+* It then **predicts the label** based on the **majority class** (for classification) or **average value** (for regression) of those neighbors.
+
+
+### 📌 How KNN Works (Step-by-Step)
+
+Let's break it down:
+
+#### Step 1: Choose K
+
+* Decide how many neighbors (K) to consider.
+* Common values: 3, 5, 7… (odd numbers often used for classification to avoid ties)
+
+#### Step 2: Calculate Distance
+
+* For the new data point, compute the **distance** to every point in the training set.
+* Most common distance metrics:
+
+  * **Euclidean Distance**:
+
+    $$
+    d(p, q) = \sqrt{\sum_{i=1}^{n} (p_i - q_i)^2}
+    $$
+  * Others: Manhattan, Minkowski, cosine similarity, etc.
+
+#### Step 3: Identify Nearest Neighbors
+
+* Select the **K closest points** (smallest distances).
+
+#### Step 4: Vote or Average
+
+* For **classification**:
+
+  * Take a **majority vote** among the K neighbors.
+  * Assign the class with the **most votes**.
+* For **regression**:
+
+  * Take the **average** (or weighted average) of the neighbors’ values.
+
+### 📊 Example: Classification
+
+Imagine you're predicting whether a fruit is an **apple** or **orange**, based on its **weight and color**:
+
+* You set $K = 3$.
+* A new fruit comes in.
+* You find the 3 closest fruits in the dataset.
+* If 2 are apples and 1 is orange → you classify the new fruit as **apple**.
+
+---
+
+### 💤 Why KNN is Called a "Lazy Learner"
+
+KNN is a **lazy learner**, meaning:
+
+| Characteristic                | Explanation                                                |
+| ----------------------------- | ---------------------------------------------------------- |
+| ❌ No Training Phase           | It **doesn’t learn a model** or function during training.  |
+| ✅ Full Data Retention         | It simply **stores all the training data**.                |
+| 🧠 Learning = Prediction Time | It performs computation **only when making a prediction**. |
+
+Contrast this with models like Decision Trees or SVMs, which **build complex models during training**. KNN just memorizes and defers the work to **prediction time**.
+
+---
+
+### 🔍 Pros and Cons of KNN
+
+| ✅ Pros                                       | ❌ Cons                                              |
+| -------------------------------------------- | --------------------------------------------------- |
+| Simple to understand and implement           | Slow at prediction (especially with large datasets) |
+| No training phase                            | Sensitive to irrelevant features and noisy data     |
+| Works well with small datasets               | Requires feature scaling (normalization)            |
+| Naturally handles multi-class classification | Memory-intensive (stores all data)                  |
+
+---
+
+### 🧠 Improving KNN
+
+1. **Feature Scaling** is important (because distance depends on scale):
+
+2. **Choosing the right K**:
+
+   * Too small → overfitting.
+   * Too large → underfitting.
+   * Use **cross-validation** to choose the best K.
+
+### 🧾 Summary
+
+| Concept                | Explanation                                                                             |
+| ---------------------- | --------------------------------------------------------------------------------------- |
+| **KNN**                | Instance-based, non-parametric supervised learning algorithm                            |
+| **Prediction**         | Based on majority class (classification) or average (regression) of K nearest neighbors |
+| **Lazy learner**       | No model is trained; computation happens during prediction                              |
+| **Key hyperparameter** | `K` – the number of neighbors to consider                                               |
+
